@@ -7,7 +7,7 @@ import {
   Post,
 } from '@nestjs/common';
 import { OrderService } from './orders.service';
-import { CreateOrderDto } from './dto/create-order.dto';
+import { CreateOrderDto } from './dto/reate-order.dto';
 
 @Controller('orders')
 export class OrdersController {

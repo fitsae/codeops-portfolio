@@ -2,7 +2,7 @@ import { Inject, Injectable } from '@nestjs/common';
 import type { Area, Order } from './order.types';
 import { OrderNotFoundError } from './order.errors';
 import { ORDER_REPOSITORY, type OrderRepository } from './order.repository';
-import type { CreateOrderDto } from './dto/create-order.dto';
+import type { CreateOrderDto } from './dto/reate-order.dto';
 
 @Injectable()
 export class OrderService {
