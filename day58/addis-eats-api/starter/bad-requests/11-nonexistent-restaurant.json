@@ -1,0 +1,7 @@
+{
+  "restaurantId": "r-999",
+  "customerPhone": "0911234567",
+  "paymentMethod": "TELEBIRR",
+  "deliveryType": "PICKUP",
+  "lines": [{ "dishId": "d-1", "quantity": 1 }]
+}

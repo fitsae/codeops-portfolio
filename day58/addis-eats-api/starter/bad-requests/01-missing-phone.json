@@ -1,0 +1,6 @@
+{
+  "restaurantId": "r-1",
+  "paymentMethod": "TELEBIRR",
+  "deliveryType": "PICKUP",
+  "lines": [{ "dishId": "d-1", "quantity": 1 }]
+}

@@ -1,0 +1,8 @@
+{
+  "restaurantId": "r-1",
+  "customerPhone": "0911234567",
+  "paymentMethod": "TELEBIRR",
+  "deliveryType": "PICKUP",
+  "tipSantim": -500,
+  "lines": [{ "dishId": "d-1", "quantity": 1 }]
+}
