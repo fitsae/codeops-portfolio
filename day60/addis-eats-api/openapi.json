@@ -1,0 +1,177 @@
+{
+  "openapi": "3.0.0",
+  "paths": {
+    "/api/probe/slow": {
+      "get": {
+        "operationId": "ProbeController_slowRoute",
+        "parameters": [
+          {
+            "name": "ms",
+            "required": true,
+            "in": "query",
+            "schema": {
+              "type": "number"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Waited as requested"
+          },
+          "400": {
+            "description": "ms is not a whole number"
+          },
+          "401": {
+            "description": "x-api-key header missing"
+          },
+          "403": {
+            "description": "x-api-key is wrong"
+          },
+          "408": {
+            "description": "Handler took longer than 5 seconds"
+          }
+        },
+        "security": [
+          {
+            "api-key": []
+          }
+        ],
+        "summary": "Wait for a delay, then answer",
+        "tags": [
+          "probe"
+        ]
+      }
+    },
+    "/api/probe/staff": {
+      "get": {
+        "operationId": "ProbeController_staffOnly",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Caller has the staff role"
+          },
+          "401": {
+            "description": "x-api-key header missing"
+          },
+          "403": {
+            "description": "Wrong key, or role is not staff"
+          }
+        },
+        "security": [
+          {
+            "api-key": []
+          }
+        ],
+        "summary": "Staff-only area",
+        "tags": [
+          "probe"
+        ]
+      }
+    },
+    "/api/probe/area": {
+      "get": {
+        "operationId": "ProbeController_area",
+        "parameters": [
+          {
+            "name": "area",
+            "required": true,
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Area is valid"
+          },
+          "400": {
+            "description": "Area is not one of the four known areas"
+          },
+          "401": {
+            "description": "x-api-key header missing"
+          },
+          "403": {
+            "description": "x-api-key is wrong"
+          }
+        },
+        "security": [
+          {
+            "api-key": []
+          }
+        ],
+        "summary": "Accept an area name in any letter case",
+        "tags": [
+          "probe"
+        ]
+      }
+    },
+    "/api/probe/echo": {
+      "post": {
+        "operationId": "ProbeController_echo",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "name": {
+                    "type": "string"
+                  },
+                  "phone": {
+                    "type": "string"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Body echoed back"
+          },
+          "401": {
+            "description": "x-api-key header missing"
+          },
+          "403": {
+            "description": "x-api-key is wrong"
+          }
+        },
+        "security": [
+          {
+            "api-key": []
+          }
+        ],
+        "summary": "Echo a JSON body (logs are redacted)",
+        "tags": [
+          "probe"
+        ]
+      }
+    }
+  },
+  "info": {
+    "title": "Addis Eats API",
+    "description": "Restaurants, dishes and orders for Addis Eats. Every call needs an x-api-key header. Click Authorize, enter the key, then use Try it out.",
+    "version": "1",
+    "contact": {}
+  },
+  "tags": [
+    {
+      "name": "probe",
+      "description": "Diagnostic endpoints used for the Day 59 and Day 60 checks"
+    }
+  ],
+  "servers": [],
+  "components": {
+    "securitySchemes": {
+      "api-key": {
+        "type": "apiKey",
+        "in": "header",
+        "name": "x-api-key"
+      }
+    },
+    "schemas": {}
+  }
+}
