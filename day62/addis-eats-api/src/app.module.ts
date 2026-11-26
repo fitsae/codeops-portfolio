@@ -1,0 +1,36 @@
+import { MiddlewareConsumer, Module, NestModule } from '@nestjs/common';
+import { ConfigModule } from '@nestjs/config';
+import { APP_GUARD, APP_INTERCEPTOR } from '@nestjs/core';
+import { LoggerModule } from 'nestjs-pino';
+import { AuthModule } from './auth/auth.module';
+import { JwtAuthGuard } from './auth/jwt-auth.guard';
+import { RolesGuard } from './common/guards/roles.guard';
+import { RequestIdMiddleware } from './common/middleware/request-id.middleware';
+import { LoggingInterceptor } from './common/interceptors/logging.interceptor';
+import { TimeoutInterceptor } from './common/interceptors/timeout.interceptor';
+import { loggerOptions } from './logger.config';
+import { OrderPolicyGuard } from './orders/order-policy.guard';
+import { OrdersModule } from './orders/orders.module';
+import { ProbeModule } from './probe/probe.module';
+
+@Module({
+  imports: [
+    ConfigModule.forRoot({ isGlobal: true }),
+    LoggerModule.forRoot(loggerOptions()),
+    AuthModule,
+    OrdersModule,
+    ProbeModule,
+  ],
+  providers: [
+    { provide: APP_GUARD, useClass: JwtAuthGuard }, // 1. who is calling
+    { provide: APP_GUARD, useClass: RolesGuard }, // 2. does the role allow this route
+    { provide: APP_GUARD, useClass: OrderPolicyGuard }, // 3. may this caller act on this order
+    { provide: APP_INTERCEPTOR, useClass: LoggingInterceptor },
+    { provide: APP_INTERCEPTOR, useClass: TimeoutInterceptor },
+  ],
+})
+export class AppModule implements NestModule {
+  configure(consumer: MiddlewareConsumer): void {
+    consumer.apply(RequestIdMiddleware).forRoutes('*');
+  }
+}

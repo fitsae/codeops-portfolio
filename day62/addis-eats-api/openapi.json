@@ -1,0 +1,344 @@
+{
+  "openapi": "3.0.0",
+  "paths": {
+    "/api/auth/register": {
+      "post": {
+        "operationId": "AuthController_register",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RegisterDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Account created. No password or hash is returned."
+          },
+          "409": {
+            "description": "Email is already registered"
+          }
+        },
+        "summary": "Register a new customer account",
+        "tags": [
+          "auth"
+        ]
+      }
+    },
+    "/api/auth/login": {
+      "post": {
+        "operationId": "AuthController_login",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/LoginDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Tokens issued"
+          },
+          "401": {
+            "description": "Invalid email or password (same message for both)"
+          }
+        },
+        "summary": "Log in and receive an access and a refresh token",
+        "tags": [
+          "auth"
+        ]
+      }
+    },
+    "/api/auth/refresh": {
+      "post": {
+        "operationId": "AuthController_refresh",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RefreshDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "New token pair issued; old refresh token no longer works"
+          },
+          "401": {
+            "description": "Refresh token invalid, expired, tampered or already used"
+          }
+        },
+        "summary": "Rotate both tokens using a refresh token",
+        "tags": [
+          "auth"
+        ]
+      }
+    },
+    "/api/auth/me": {
+      "get": {
+        "operationId": "AuthController_me",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Current user"
+          },
+          "401": {
+            "description": "Missing, expired or tampered access token"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Return the user the access token belongs to",
+        "tags": [
+          "auth"
+        ]
+      }
+    },
+    "/api/probe/slow": {
+      "get": {
+        "operationId": "ProbeController_slowRoute",
+        "parameters": [
+          {
+            "name": "ms",
+            "required": true,
+            "in": "query",
+            "schema": {
+              "type": "number"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Waited as requested"
+          },
+          "400": {
+            "description": "ms is not a whole number"
+          },
+          "401": {
+            "description": "Missing, expired or tampered access token"
+          },
+          "408": {
+            "description": "Handler took longer than 5 seconds"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Wait for a delay, then answer",
+        "tags": [
+          "probe"
+        ]
+      }
+    },
+    "/api/probe/staff": {
+      "get": {
+        "operationId": "ProbeController_staffOnly",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Caller has the staff role"
+          },
+          "401": {
+            "description": "Missing, expired or tampered access token"
+          },
+          "403": {
+            "description": "Token does not carry the staff role"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Staff-only area (token needs the staff role)",
+        "tags": [
+          "probe"
+        ]
+      }
+    },
+    "/api/probe/area": {
+      "get": {
+        "operationId": "ProbeController_area",
+        "parameters": [
+          {
+            "name": "area",
+            "required": true,
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Area is valid"
+          },
+          "400": {
+            "description": "Area is not one of the four known areas"
+          },
+          "401": {
+            "description": "Missing, expired or tampered access token"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Accept an area name in any letter case",
+        "tags": [
+          "probe"
+        ]
+      }
+    },
+    "/api/probe/open": {
+      "get": {
+        "operationId": "ProbeController_open",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Always answers"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Open route, no token needed",
+        "tags": [
+          "probe"
+        ]
+      }
+    },
+    "/api/probe/echo": {
+      "post": {
+        "operationId": "ProbeController_echo",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "name": {
+                    "type": "string"
+                  },
+                  "phone": {
+                    "type": "string"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Body echoed back"
+          },
+          "401": {
+            "description": "Missing, expired or tampered access token"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Echo a JSON body (logs are redacted)",
+        "tags": [
+          "probe"
+        ]
+      }
+    }
+  },
+  "info": {
+    "title": "Addis Eats API",
+    "description": "Restaurants, dishes and orders for Addis Eats. Register, then log in at /auth/login, copy accessToken, click Authorize and paste it. Access tokens last 15 minutes.",
+    "version": "1",
+    "contact": {}
+  },
+  "tags": [
+    {
+      "name": "auth",
+      "description": "Register, log in, refresh tokens, read the current user"
+    },
+    {
+      "name": "probe",
+      "description": "Diagnostic endpoints used for the Day 59 to 61 checks"
+    }
+  ],
+  "servers": [],
+  "components": {
+    "securitySchemes": {
+      "bearer": {
+        "scheme": "bearer",
+        "bearerFormat": "JWT",
+        "type": "http"
+      }
+    },
+    "schemas": {
+      "RegisterDto": {
+        "type": "object",
+        "properties": {
+          "email": {
+            "type": "string",
+            "format": "email"
+          },
+          "password": {
+            "type": "string",
+            "minLength": 8
+          }
+        },
+        "required": [
+          "email",
+          "password"
+        ]
+      },
+      "LoginDto": {
+        "type": "object",
+        "properties": {
+          "email": {
+            "type": "string",
+            "format": "email"
+          },
+          "password": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "email",
+          "password"
+        ]
+      },
+      "RefreshDto": {
+        "type": "object",
+        "properties": {
+          "refreshToken": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "refreshToken"
+        ]
+      }
+    }
+  }
+}
