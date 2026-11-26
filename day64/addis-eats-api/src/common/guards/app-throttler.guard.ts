@@ -1,0 +1,22 @@
+import { ExecutionContext, Injectable } from '@nestjs/common';
+import {
+  ThrottlerException,
+  ThrottlerGuard,
+  type ThrottlerLimitDetail,
+} from '@nestjs/throttler';
+import type { Response } from 'express';
+
+@Injectable()
+export class AppThrottlerGuard extends ThrottlerGuard {
+  protected async throwThrottlingException(
+    context: ExecutionContext,
+    detail: ThrottlerLimitDetail,
+  ): Promise<void> {
+    const res = context.switchToHttp().getResponse<Response>();
+    // timeToExpire is in milliseconds. If your version names this differently, check ThrottlerLimitDetail.
+    res.setHeader('Retry-After', String(Math.ceil(detail.timeToExpire / 1000)));
+    throw new ThrottlerException(
+      'Too many requests. Wait before trying again.',
+    );
+  }
+}
