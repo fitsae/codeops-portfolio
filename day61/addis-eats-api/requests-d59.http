@@ -1,0 +1,55 @@
+@baseUrl = http://localhost:3000
+
+### List restaurants
+GET {{baseUrl}}/restaurants
+
+### Get one restaurant
+GET {{baseUrl}}/restaurants/1
+
+### Dishes of a restaurant
+GET {{baseUrl}}/restaurants/1/dishes
+
+### List dishes
+GET {{baseUrl}}/dishes
+
+### Get one dish
+GET {{baseUrl}}/dishes/1
+
+### Create a dish
+POST {{baseUrl}}/dishes
+Content-Type: application/json
+
+{
+  "name": "Doro Tibs",
+  "priceEtb": 320,
+  "category": "Main",
+  "restaurantId": 1
+}
+
+### Create a dish with invalid data (should fail validation)
+POST {{baseUrl}}/dishes
+Content-Type: application/json
+
+{
+  "name": "",
+  "priceEtb": -5,
+  "category": "",
+  "restaurantId": 0
+}
+
+### List orders
+GET {{baseUrl}}/orders?page=1&limit=10
+
+### Filter orders by status
+GET {{baseUrl}}/orders?status=PENDING
+
+### Get one order
+GET {{baseUrl}}/orders/1
+
+### Update order status
+PATCH {{baseUrl}}/orders/3/status
+Content-Type: application/json
+
+{
+  "status": "PREPARING"
+}
