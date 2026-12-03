@@ -1,0 +1,53 @@
+@baseUrl = http://localhost:3000/api
+@token = paste-access-token
+
+### 1. No token: expect 401
+GET {{baseUrl}}/probe/slow?ms=0
+
+### 2. Token with incoming request id: expect 200, header x-request-id: day59-abc
+GET {{baseUrl}}/probe/slow?ms=0
+Authorization: Bearer {{token}}
+x-request-id: day59-abc
+
+### 3. Forged token: expect 401
+GET {{baseUrl}}/probe/slow?ms=0
+Authorization: Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJ4In0.bad
+
+### 4. Customer on a staff route: expect 403
+GET {{baseUrl}}/probe/staff
+Authorization: Bearer {{token}}
+
+### 5. Staff on a staff route: expect 200 (use a staff token)
+GET {{baseUrl}}/probe/staff
+Authorization: Bearer {{token}}
+
+### 6. Area in uppercase is accepted: expect 200 {"area":"bole"}
+GET {{baseUrl}}/probe/area?area=BOLE
+Authorization: Bearer {{token}}
+
+### 7. Unknown area is rejected: expect 400
+GET {{baseUrl}}/probe/area?area=adama
+Authorization: Bearer {{token}}
+
+### 8. Non-numeric delay is rejected: expect 400
+GET {{baseUrl}}/probe/slow?ms=abc
+Authorization: Bearer {{token}}
+
+### 9. Six-second handler times out: expect 408 after about 5 seconds
+GET {{baseUrl}}/probe/slow?ms=6000
+Authorization: Bearer {{token}}
+
+### 10. Health check is never throttled: expect 200
+GET {{baseUrl}}/probe/health
+
+### 11. Open route needs no token: expect 200
+GET {{baseUrl}}/probe/open
+
+### 12. Login to get a token: expect 200 with accessToken
+POST {{baseUrl}}/auth/login
+Content-Type: application/json
+
+{
+  "email": "abebe@addiseats.test",
+  "password": "your-seed-password"
+}

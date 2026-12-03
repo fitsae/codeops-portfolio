@@ -15,6 +15,8 @@ import { OrderPolicyGuard } from './orders/order-policy.guard';
 import { OrdersModule } from './orders/orders.module';
 import { ProbeModule } from './probe/probe.module';
 import { ImagesModule } from './images/images.module';
+import { RestaurantsModule } from './restaurants/restaurants.module';
+import { DishesModule } from './dishes/dishes.module';
 
 @Module({
   imports: [
@@ -25,6 +27,8 @@ import { ImagesModule } from './images/images.module';
     OrdersModule,
     ProbeModule,
     ImagesModule,
+    RestaurantsModule,
+    DishesModule,
   ],
   providers: [
     { provide: APP_GUARD, useClass: AppThrottlerGuard }, // 0. limit first, so bad tokens count too

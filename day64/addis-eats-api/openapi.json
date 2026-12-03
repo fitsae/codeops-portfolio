@@ -108,6 +108,120 @@
         ]
       }
     },
+    "/api/orders": {
+      "get": {
+        "operationId": "OrdersController_list",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Only orders the caller can read"
+          },
+          "401": {
+            "description": "Missing, expired or tampered access token"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "List the orders the caller is allowed to see",
+        "tags": [
+          "orders"
+        ]
+      }
+    },
+    "/api/orders/{id}": {
+      "get": {
+        "operationId": "OrdersController_get",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "The order"
+          },
+          "401": {
+            "description": "Missing, expired or tampered access token"
+          },
+          "404": {
+            "description": "Order does not exist, or the caller cannot see it"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Get one order",
+        "tags": [
+          "orders"
+        ]
+      }
+    },
+    "/api/orders/{id}/cancel": {
+      "post": {
+        "operationId": "OrdersController_cancel",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Order cancelled"
+          },
+          "403": {
+            "description": "Order is no longer PENDING, or caller is not the customer"
+          },
+          "404": {
+            "description": "Order does not exist, or the caller cannot see it"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Cancel an order (customer, while PENDING)",
+        "tags": [
+          "orders"
+        ]
+      }
+    },
+    "/api/orders/{id}/status": {
+      "patch": {
+        "operationId": "OrdersController_updateStatus",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UpdateStatusDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Status updated"
+          },
+          "400": {
+            "description": "Status is not a known order status"
+          },
+          "403": {
+            "description": "This role cannot set that status on this order"
+          },
+          "404": {
+            "description": "Order does not exist, or the caller cannot see it"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Move an order to its next status (courier or restaurant)",
+        "tags": [
+          "orders"
+        ]
+      }
+    },
     "/api/probe/slow": {
       "get": {
         "operationId": "ProbeController_slowRoute",
@@ -207,6 +321,26 @@
         ]
       }
     },
+    "/api/probe/health": {
+      "get": {
+        "operationId": "ProbeController_health",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Service is up"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Health check",
+        "tags": [
+          "probe"
+        ]
+      }
+    },
     "/api/probe/open": {
       "get": {
         "operationId": "ProbeController_open",
@@ -267,6 +401,278 @@
           "probe"
         ]
       }
+    },
+    "/api/restaurants/{id}/image": {
+      "post": {
+        "operationId": "ImagesController_restaurantImage",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "number"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "multipart/form-data": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "file": {
+                    "type": "string",
+                    "format": "binary"
+                  }
+                },
+                "required": [
+                  "file"
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Stored as a 1200x800 image and a 320x240 thumbnail"
+          },
+          "400": {
+            "description": "No file sent"
+          },
+          "401": {
+            "description": "Missing, expired or tampered access token"
+          },
+          "403": {
+            "description": "Restaurant owner of a different restaurant"
+          },
+          "404": {
+            "description": "Restaurant does not exist"
+          },
+          "413": {
+            "description": "File larger than 2 MB"
+          },
+          "422": {
+            "description": "File is not an image, or cannot be decoded"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Upload an image for a restaurant (2 MB, JPEG, PNG or WebP)",
+        "tags": [
+          "images"
+        ]
+      }
+    },
+    "/api/dishes/{id}/image": {
+      "post": {
+        "operationId": "ImagesController_dishImage",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "number"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "multipart/form-data": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "file": {
+                    "type": "string",
+                    "format": "binary"
+                  }
+                },
+                "required": [
+                  "file"
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Stored as a 1200x800 image and a 320x240 thumbnail"
+          },
+          "400": {
+            "description": "No file sent"
+          },
+          "401": {
+            "description": "Missing, expired or tampered access token"
+          },
+          "403": {
+            "description": "Dish belongs to a different restaurant"
+          },
+          "404": {
+            "description": "Dish does not exist"
+          },
+          "413": {
+            "description": "File larger than 2 MB"
+          },
+          "422": {
+            "description": "File is not an image, or cannot be decoded"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Upload an image for a dish (2 MB, JPEG, PNG or WebP)",
+        "tags": [
+          "images"
+        ]
+      }
+    },
+    "/api/restaurants": {
+      "get": {
+        "operationId": "RestaurantsController_findAll",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "All restaurants"
+          }
+        },
+        "summary": "List all restaurants (no token needed)",
+        "tags": [
+          "restaurants"
+        ]
+      }
+    },
+    "/api/restaurants/{id}": {
+      "get": {
+        "operationId": "RestaurantsController_findOne",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "number"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The restaurant"
+          },
+          "404": {
+            "description": "Restaurant does not exist"
+          }
+        },
+        "summary": "Get one restaurant (no token needed)",
+        "tags": [
+          "restaurants"
+        ]
+      }
+    },
+    "/api/dishes": {
+      "get": {
+        "operationId": "DishesController_findAll",
+        "parameters": [
+          {
+            "name": "restaurantId",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "type": "number"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Dishes"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "List dishes, optionally for one restaurant (no token needed)",
+        "tags": [
+          "dishes"
+        ]
+      },
+      "post": {
+        "operationId": "DishesController_create",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateDishDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Dish created"
+          },
+          "400": {
+            "description": "Validation failed, or restaurant does not exist"
+          },
+          "401": {
+            "description": "Missing, expired or tampered access token"
+          },
+          "403": {
+            "description": "Caller is not the owner of that restaurant"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Add a dish (restaurant owner for own restaurant, or staff)",
+        "tags": [
+          "dishes"
+        ]
+      }
+    },
+    "/api/dishes/{id}": {
+      "get": {
+        "operationId": "DishesController_findOne",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "number"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The dish"
+          },
+          "404": {
+            "description": "Dish does not exist"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Get one dish (no token needed)",
+        "tags": [
+          "dishes"
+        ]
+      }
     }
   },
   "info": {
@@ -300,11 +706,13 @@
         "properties": {
           "email": {
             "type": "string",
+            "maxLength": 254,
             "format": "email"
           },
           "password": {
             "type": "string",
-            "minLength": 8
+            "minLength": 8,
+            "maxLength": 128
           }
         },
         "required": [
@@ -337,6 +745,46 @@
         },
         "required": [
           "refreshToken"
+        ]
+      },
+      "UpdateStatusDto": {
+        "type": "object",
+        "properties": {
+          "status": {
+            "type": "string",
+            "enum": [
+              "PENDING",
+              "PREPARING",
+              "OUT_FOR_DELIVERY",
+              "DELIVERED",
+              "CANCELLED"
+            ]
+          }
+        },
+        "required": [
+          "status"
+        ]
+      },
+      "CreateDishDto": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "maxLength": 120
+          },
+          "priceSantim": {
+            "type": "number",
+            "minimum": 1
+          },
+          "restaurantId": {
+            "type": "number",
+            "minimum": 1
+          }
+        },
+        "required": [
+          "name",
+          "priceSantim",
+          "restaurantId"
         ]
       }
     }
