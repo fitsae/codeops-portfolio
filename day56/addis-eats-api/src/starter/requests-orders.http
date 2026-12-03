@@ -1,0 +1,66 @@
+@base = http://localhost:3000
+
+###
+### 1. List all orders with defaults
+###    Expected: 200 · Page<Order> · limit=20, offset=0, total=14
+GET {{base}}/api/orders
+
+###
+### 2. Filter by status
+###    Expected: 200 · 4 PENDING orders
+GET {{base}}/api/orders?status=PENDING
+
+###
+### 3. Filter by area
+###    Expected: 200 · 4 orders in Bole
+GET {{base}}/api/orders?area=Bole
+
+###
+### 4. Filter by status AND area
+###    Expected: 200 · 1 order (o-1) — PENDING in Bole
+GET {{base}}/api/orders?status=PENDING&area=Bole
+
+###
+### 5. Page 1: limit=5, offset=0
+###    Expected: 200 · 5 records (sorted by createdAt desc)
+GET {{base}}/api/orders?limit=5
+
+###
+### 6. Page 2: limit=5, offset=5
+###    Expected: 200 · 5 different records
+GET {{base}}/api/orders?limit=5&offset=5
+
+###
+### 7. Limit exceeds the @Max cap
+###    Expected: 400 · "limit must not exceed 100"
+GET {{base}}/api/orders?limit=999
+
+###
+### 8. Sort by totalSantim descending
+###    Expected: 200 · first record is the highest total (o-10 = 80000)
+GET {{base}}/api/orders?sort=totalSantim
+
+###
+### 9. Static route — pending
+###    Expected: 200 · Page with exactly 4 records
+GET {{base}}/api/orders/pending
+
+###
+### 10. Orders of a restaurant
+###     Expected: 200 · Page with 5 records for r-1
+GET {{base}}/api/restaurants/r-1/orders
+
+###
+### 11. Orders of an unknown restaurant
+###     Expected: 404 · restaurant "r-99" does not exist
+GET {{base}}/api/restaurants/r-99/orders
+
+###
+### 12. Update order status — CONFIRMED → PREPARING
+###     Expected: 200 · order with status PREPARING
+PATCH {{base}}/api/orders/o-3/status
+Content-Type: application/json
+
+{
+  "status": "PREPARING"
+}
