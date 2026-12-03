@@ -1,0 +1,125 @@
+@base = http://localhost:3000/api/v1
+
+###
+### 1. List all orders (versioned)
+###    Expect: 200 · Page<Order> · total=14
+GET {{base}}/orders
+
+###
+### 2. List with a single status filter
+###    Expect: 200 · 4 PENDING orders
+GET {{base}}/orders?status=PENDING
+
+###
+### 3. List with a multi-value status filter (comma-separated)
+###    Expect: 200 · 6 orders (4 PENDING + 2 CONFIRMED)
+GET {{base}}/orders?status=PENDING,CONFIRMED
+
+###
+### 4. Multi-value area filter
+###    Expect: 200 · 7 orders (Bole + Yeka)
+GET {{base}}/orders?area=Bole,Yeka
+
+###
+### 5. Filter by status AND area
+###    Expect: 200 · 1 order (o-1) — PENDING in Bole
+GET {{base}}/orders?status=PENDING&area=Bole
+
+###
+### 6. Pagination page 1
+###    Expect: 200 · 5 records
+GET {{base}}/orders?limit=5
+
+###
+### 7. Pagination page 2
+###    Expect: 200 · 5 different records
+GET {{base}}/orders?limit=5&offset=5
+
+###
+### 8. Limit cap — must be 400
+###    Expect: 400 · "limit must not exceed 100"
+GET {{base}}/orders?limit=999
+
+###
+### 9. Sort ascending (default direction for the field)
+###    Expect: 200 · first record has the SMALLEST totalSantim (o-6 = 20000)
+GET {{base}}/orders?sort=totalSantim
+
+###
+### 10. Sort descending (leading minus)
+###     Expect: 200 · first record has the LARGEST totalSantim (o-10 = 80000)
+GET {{base}}/orders?sort=-totalSantim
+
+###
+### 11. Field projection — response shrinks
+###     Expect: 200 · each data[i] has only id, status, totalSantim
+GET {{base}}/orders?fields=id,status,totalSantim&limit=2
+
+###
+### 12. Invalid sort field — must be 400
+GET {{base}}/orders?sort=foobar
+
+###
+### 13. Static route — pending (alias)
+GET {{base}}/orders/pending
+
+###
+### 14. Single order
+GET {{base}}/orders/o-1
+
+###
+### 15. Restaurant collection
+###     Expect: 200 · Page<Restaurant> · total=3
+GET {{base}}/restaurants
+
+###
+### 16. Restaurant by id
+GET {{base}}/restaurants/r-1
+
+###
+### 17. Restaurant's orders
+GET {{base}}/restaurants/r-1/orders
+
+###
+### 18. Unknown restaurant — must be 404
+GET {{base}}/restaurants/r-99/orders
+
+###
+### 19. Create order — 201 with Location header
+###     Expect: 201 Created · Location: /api/v1/orders/o-...
+POST {{base}}/orders
+Content-Type: application/json
+
+{
+  "restaurantId": "r-1",
+  "customerPhone": "0911234567",
+  "area": "Bole",
+  "lines": [{ "dishId": "d-1", "quantity": 1 }],
+  "tipSantim": 1000
+}
+
+###
+### 20. Update status — legal transition
+PATCH {{base}}/orders/o-1/status
+Content-Type: application/json
+
+{ "status": "CONFIRMED" }
+
+###
+### 21. Update status — illegal transition (409)
+PATCH {{base}}/orders/o-10/status
+Content-Type: application/json
+
+{ "status": "PENDING" }
+
+###
+### 22. Delete — 204 (first call)
+DELETE {{base}}/orders/o-1
+
+###
+### 23. Delete again — 204 (idempotent, second call)
+DELETE {{base}}/orders/o-1
+
+###
+### 24. Unversioned path — must 404
+GET http://localhost:3000/api/orders
