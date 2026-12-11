@@ -1,0 +1,1 @@
+{"statusCode":400,"error":"Bad Request","message":["property accessToken should not exist","property refreshToken should not exist","email must be an email","password should not be empty","password must be a string"],"path":"/api/auth/login","timestamp":"2026-12-02T12:42:03.863Z","requestId":"01e214ef-46d6-44c2-aef4-0b6c64e61402"}
