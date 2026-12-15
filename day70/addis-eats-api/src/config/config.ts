@@ -9,6 +9,8 @@ import {
   Min,
   validateSync,
 } from 'class-validator';
+// src/config/config.ts  (line 1)
+import 'dotenv/config'; 
 
 export class EnvVars {
   @IsIn(['development', 'production', 'test'])

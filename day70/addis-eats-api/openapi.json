@@ -875,7 +875,7 @@
   },
   "info": {
     "title": "Addis Eats API",
-    "description": "Restaurants, dishes and orders for Addis Eats. Register, then log in at /auth/login, copy accessToken, click Authorize and paste it. Access tokens last 15 minutes.",
+    "description": "Restaurants, dishes, orders, images and support for Addis Eats. Register, then log in at /auth/login, copy accessToken, click Authorize and paste it. Access tokens last 15 minutes.",
     "version": "1",
     "contact": {}
   },
@@ -885,8 +885,36 @@
       "description": "Register, log in, refresh tokens, read the current user"
     },
     {
+      "name": "restaurants",
+      "description": "Restaurants (public)"
+    },
+    {
+      "name": "dishes",
+      "description": "Dishes (public read, owner or staff write)"
+    },
+    {
+      "name": "orders",
+      "description": "Orders, filtered by role"
+    },
+    {
+      "name": "images",
+      "description": "Restaurant and dish images"
+    },
+    {
+      "name": "support",
+      "description": "Support messages and triage"
+    },
+    {
+      "name": "maintenance",
+      "description": "Staff-only maintenance"
+    },
+    {
+      "name": "dev",
+      "description": "Development-only helpers"
+    },
+    {
       "name": "probe",
-      "description": "Diagnostic endpoints used for the Day 59 to 61 checks"
+      "description": "Diagnostic endpoints"
     }
   ],
   "servers": [],
