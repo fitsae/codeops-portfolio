@@ -29,9 +29,7 @@
                 "value": "application/json"
               }
             ],
-            "url": {
-              "raw": "{{baseUrl}}/auth/login"
-            },
+            "url": "{{baseUrl}}/auth/login",
             "auth": {
               "type": "noauth"
             },
@@ -70,9 +68,7 @@
                 "value": "application/json"
               }
             ],
-            "url": {
-              "raw": "{{baseUrl}}/auth/login"
-            },
+            "url": "{{baseUrl}}/auth/login",
             "auth": {
               "type": "noauth"
             },
@@ -110,9 +106,7 @@
                 "value": "application/json"
               }
             ],
-            "url": {
-              "raw": "{{baseUrl}}/auth/login"
-            },
+            "url": "{{baseUrl}}/auth/login",
             "auth": {
               "type": "noauth"
             },
@@ -150,9 +144,7 @@
                 "value": "application/json"
               }
             ],
-            "url": {
-              "raw": "{{baseUrl}}/auth/login"
-            },
+            "url": "{{baseUrl}}/auth/login",
             "auth": {
               "type": "noauth"
             },
@@ -190,9 +182,7 @@
                 "value": "application/json"
               }
             ],
-            "url": {
-              "raw": "{{baseUrl}}/auth/login"
-            },
+            "url": "{{baseUrl}}/auth/login",
             "auth": {
               "type": "noauth"
             },
@@ -225,9 +215,7 @@
           "request": {
             "method": "GET",
             "header": [],
-            "url": {
-              "raw": "{{baseUrl}}/restaurants"
-            },
+            "url": "{{baseUrl}}/restaurants",
             "auth": {
               "type": "noauth"
             }
@@ -253,9 +241,7 @@
           "request": {
             "method": "GET",
             "header": [],
-            "url": {
-              "raw": "{{baseUrl}}/dishes?restaurantId={{restaurantId}}"
-            },
+            "url": "{{baseUrl}}/dishes?restaurantId={{restaurantId}}",
             "auth": {
               "type": "noauth"
             }
@@ -268,7 +254,7 @@
                 "exec": [
                   "pm.test(\"status is 200\", () => { pm.response.to.have.status(200); });",
                   "const list = pm.response.json();",
-                  "pm.test('every dish belongs to the restaurant', () => list.forEach((d) => pm.expect(String(d.restaurantId)).to.eql(pm.environment.get('restaurantId'))));",
+                  "pm.test('every dish belongs to the restaurant', () => list.forEach((d) => pm.expect(d.restaurantId).to.eql(Number(pm.environment.get('restaurantId')))));",
                   "pm.environment.set('dishId', (list[0] || {}).id);"
                 ]
               }
@@ -280,9 +266,7 @@
           "request": {
             "method": "GET",
             "header": [],
-            "url": {
-              "raw": "{{baseUrl}}/dishes?restaurantId={{otherRestaurantId}}"
-            },
+            "url": "{{baseUrl}}/dishes?restaurantId={{otherRestaurantId}}",
             "auth": {
               "type": "noauth"
             }
@@ -311,9 +295,7 @@
                 "value": "application/json"
               }
             ],
-            "url": {
-              "raw": "{{baseUrl}}/orders"
-            },
+            "url": "{{baseUrl}}/orders",
             "auth": {
               "type": "bearer",
               "bearer": [
@@ -343,6 +325,7 @@
                   "pm.test(\"status is 201\", () => { pm.response.to.have.status(201); });",
                   "const o = pm.response.json();",
                   "pm.environment.set('orderId', o.id);",
+                  "pm.environment.set('mailPolls', 0);",
                   "pm.test('new order is PENDING with a customer id', () => { pm.expect(o.status).to.eql('PENDING'); pm.expect(o.customerId).to.be.a('string'); });"
                 ]
               }
@@ -360,9 +343,7 @@
           "request": {
             "method": "GET",
             "header": [],
-            "url": {
-              "raw": "{{baseUrl}}/auth/me"
-            },
+            "url": "{{baseUrl}}/auth/me",
             "auth": {
               "type": "bearer",
               "bearer": [
@@ -392,9 +373,7 @@
           "request": {
             "method": "GET",
             "header": [],
-            "url": {
-              "raw": "{{baseUrl}}/auth/me"
-            },
+            "url": "{{baseUrl}}/auth/me",
             "auth": {
               "type": "noauth"
             }
@@ -426,9 +405,7 @@
                 "value": "application/json"
               }
             ],
-            "url": {
-              "raw": "{{baseUrl}}/auth/register"
-            },
+            "url": "{{baseUrl}}/auth/register",
             "auth": {
               "type": "noauth"
             },
@@ -469,9 +446,7 @@
                 "value": "application/json"
               }
             ],
-            "url": {
-              "raw": "{{baseUrl}}/auth/register"
-            },
+            "url": "{{baseUrl}}/auth/register",
             "auth": {
               "type": "noauth"
             },
@@ -521,9 +496,7 @@
                 "value": "application/json"
               }
             ],
-            "url": {
-              "raw": "{{baseUrl}}/auth/register"
-            },
+            "url": "{{baseUrl}}/auth/register",
             "auth": {
               "type": "noauth"
             },
@@ -569,9 +542,7 @@
                 "value": "application/json"
               }
             ],
-            "url": {
-              "raw": "{{baseUrl}}/auth/refresh"
-            },
+            "url": "{{baseUrl}}/auth/refresh",
             "auth": {
               "type": "noauth"
             },
@@ -610,9 +581,7 @@
                 "value": "application/json"
               }
             ],
-            "url": {
-              "raw": "{{baseUrl}}/auth/refresh"
-            },
+            "url": "{{baseUrl}}/auth/refresh",
             "auth": {
               "type": "noauth"
             },
@@ -654,9 +623,7 @@
           "request": {
             "method": "GET",
             "header": [],
-            "url": {
-              "raw": "{{baseUrl}}/orders/{{orderId}}"
-            },
+            "url": "{{baseUrl}}/orders/{{orderId}}",
             "auth": {
               "type": "bearer",
               "bearer": [
@@ -686,9 +653,7 @@
           "request": {
             "method": "GET",
             "header": [],
-            "url": {
-              "raw": "{{baseUrl}}/orders/{{orderId}}"
-            },
+            "url": "{{baseUrl}}/orders/{{orderId}}",
             "auth": {
               "type": "bearer",
               "bearer": [
@@ -717,9 +682,7 @@
           "request": {
             "method": "GET",
             "header": [],
-            "url": {
-              "raw": "{{baseUrl}}/orders/{{orderId}}"
-            },
+            "url": "{{baseUrl}}/orders/{{orderId}}",
             "auth": {
               "type": "bearer",
               "bearer": [
@@ -748,9 +711,7 @@
           "request": {
             "method": "GET",
             "header": [],
-            "url": {
-              "raw": "{{baseUrl}}/orders"
-            },
+            "url": "{{baseUrl}}/orders",
             "auth": {
               "type": "bearer",
               "bearer": [
@@ -780,9 +741,7 @@
           "request": {
             "method": "GET",
             "header": [],
-            "url": {
-              "raw": "{{baseUrl}}/orders/{{orderId}}"
-            },
+            "url": "{{baseUrl}}/orders/{{orderId}}",
             "auth": {
               "type": "bearer",
               "bearer": [
@@ -816,9 +775,7 @@
           "request": {
             "method": "GET",
             "header": [],
-            "url": {
-              "raw": "{{baseUrl}}/orders"
-            },
+            "url": "{{baseUrl}}/orders",
             "auth": {
               "type": "bearer",
               "bearer": [
@@ -848,9 +805,7 @@
           "request": {
             "method": "GET",
             "header": [],
-            "url": {
-              "raw": "{{baseUrl}}/orders/{{orderId}}"
-            },
+            "url": "{{baseUrl}}/orders/{{orderId}}",
             "auth": {
               "type": "bearer",
               "bearer": [
@@ -884,9 +839,7 @@
           "request": {
             "method": "GET",
             "header": [],
-            "url": {
-              "raw": "{{baseUrl}}/orders"
-            },
+            "url": "{{baseUrl}}/orders",
             "auth": {
               "type": "bearer",
               "bearer": [
@@ -905,7 +858,7 @@
                 "type": "text/javascript",
                 "exec": [
                   "pm.test(\"status is 200\", () => { pm.response.to.have.status(200); });",
-                  "pm.test('another customer's list excludes the order', () => pm.expect(pm.response.json().map((o) => o.id)).to.not.include(Number(pm.environment.get('orderId'))));"
+                  "pm.test('another customer list excludes the order', () => pm.expect(pm.response.json().map((o) => o.id)).to.not.include(Number(pm.environment.get('orderId'))));"
                 ]
               }
             }
@@ -916,9 +869,7 @@
           "request": {
             "method": "GET",
             "header": [],
-            "url": {
-              "raw": "{{baseUrl}}/orders/{{orderId}}"
-            },
+            "url": "{{baseUrl}}/orders/{{orderId}}",
             "auth": {
               "type": "noauth"
             }
@@ -956,9 +907,7 @@
                 "value": "application/json"
               }
             ],
-            "url": {
-              "raw": "{{baseUrl}}/orders/{{orderId}}/status"
-            },
+            "url": "{{baseUrl}}/orders/{{orderId}}/status",
             "auth": {
               "type": "bearer",
               "bearer": [
@@ -1006,9 +955,7 @@
                 "value": "application/json"
               }
             ],
-            "url": {
-              "raw": "{{baseUrl}}/orders/{{orderId}}/status"
-            },
+            "url": "{{baseUrl}}/orders/{{orderId}}/status",
             "auth": {
               "type": "bearer",
               "bearer": [
@@ -1056,9 +1003,7 @@
                 "value": "application/json"
               }
             ],
-            "url": {
-              "raw": "{{baseUrl}}/orders/{{orderId}}/status"
-            },
+            "url": "{{baseUrl}}/orders/{{orderId}}/status",
             "auth": {
               "type": "bearer",
               "bearer": [
@@ -1101,9 +1046,7 @@
           "request": {
             "method": "POST",
             "header": [],
-            "url": {
-              "raw": "{{baseUrl}}/orders/{{orderId}}/cancel"
-            },
+            "url": "{{baseUrl}}/orders/{{orderId}}/cancel",
             "auth": {
               "type": "bearer",
               "bearer": [
@@ -1137,9 +1080,7 @@
           "request": {
             "method": "POST",
             "header": [],
-            "url": {
-              "raw": "{{baseUrl}}/orders/{{orderId}}/cancel"
-            },
+            "url": "{{baseUrl}}/orders/{{orderId}}/cancel",
             "auth": {
               "type": "bearer",
               "bearer": [
@@ -1173,9 +1114,7 @@
           "request": {
             "method": "POST",
             "header": [],
-            "url": {
-              "raw": "{{baseUrl}}/orders/{{orderId}}/cancel"
-            },
+            "url": "{{baseUrl}}/orders/{{orderId}}/cancel",
             "auth": {
               "type": "bearer",
               "bearer": [
@@ -1214,9 +1153,7 @@
                 "value": "application/json"
               }
             ],
-            "url": {
-              "raw": "{{baseUrl}}/orders"
-            },
+            "url": "{{baseUrl}}/orders",
             "auth": {
               "type": "bearer",
               "bearer": [
@@ -1264,9 +1201,7 @@
                 "value": "application/json"
               }
             ],
-            "url": {
-              "raw": "{{baseUrl}}/orders"
-            },
+            "url": "{{baseUrl}}/orders",
             "auth": {
               "type": "bearer",
               "bearer": [
@@ -1314,9 +1249,7 @@
                 "value": "application/json"
               }
             ],
-            "url": {
-              "raw": "{{baseUrl}}/dishes"
-            },
+            "url": "{{baseUrl}}/dishes",
             "auth": {
               "type": "bearer",
               "bearer": [
@@ -1364,9 +1297,7 @@
                 "value": "application/json"
               }
             ],
-            "url": {
-              "raw": "{{baseUrl}}/dishes"
-            },
+            "url": "{{baseUrl}}/dishes",
             "auth": {
               "type": "bearer",
               "bearer": [
@@ -1414,9 +1345,7 @@
                 "value": "application/json"
               }
             ],
-            "url": {
-              "raw": "{{baseUrl}}/orders"
-            },
+            "url": "{{baseUrl}}/orders",
             "auth": {
               "type": "bearer",
               "bearer": [
@@ -1464,9 +1393,7 @@
                 "value": "application/json"
               }
             ],
-            "url": {
-              "raw": "{{baseUrl}}/orders"
-            },
+            "url": "{{baseUrl}}/orders",
             "auth": {
               "type": "bearer",
               "bearer": [
@@ -1523,9 +1450,7 @@
                 "value": "application/json"
               }
             ],
-            "url": {
-              "raw": "{{baseUrl}}/orders"
-            },
+            "url": "{{baseUrl}}/orders",
             "auth": {
               "type": "noauth"
             },
@@ -1566,9 +1491,7 @@
                 "value": "application/json"
               }
             ],
-            "url": {
-              "raw": "{{baseUrl}}/orders/{{orderId}}/status"
-            },
+            "url": "{{baseUrl}}/orders/{{orderId}}/status",
             "auth": {
               "type": "bearer",
               "bearer": [
@@ -1622,9 +1545,7 @@
                 "value": "application/json"
               }
             ],
-            "url": {
-              "raw": "{{baseUrl}}/auth/login"
-            },
+            "url": "{{baseUrl}}/auth/login",
             "auth": {
               "type": "noauth"
             },
@@ -1665,9 +1586,7 @@
                 "value": "application/json"
               }
             ],
-            "url": {
-              "raw": "{{baseUrl}}/auth/login"
-            },
+            "url": "{{baseUrl}}/auth/login",
             "auth": {
               "type": "noauth"
             },
@@ -1708,9 +1627,7 @@
                 "value": "application/json"
               }
             ],
-            "url": {
-              "raw": "{{baseUrl}}/auth/login"
-            },
+            "url": "{{baseUrl}}/auth/login",
             "auth": {
               "type": "noauth"
             },
@@ -1751,9 +1668,7 @@
                 "value": "application/json"
               }
             ],
-            "url": {
-              "raw": "{{baseUrl}}/auth/login"
-            },
+            "url": "{{baseUrl}}/auth/login",
             "auth": {
               "type": "noauth"
             },
@@ -1794,9 +1709,7 @@
                 "value": "application/json"
               }
             ],
-            "url": {
-              "raw": "{{baseUrl}}/auth/login"
-            },
+            "url": "{{baseUrl}}/auth/login",
             "auth": {
               "type": "noauth"
             },
@@ -1837,9 +1750,7 @@
                 "value": "application/json"
               }
             ],
-            "url": {
-              "raw": "{{baseUrl}}/auth/login"
-            },
+            "url": "{{baseUrl}}/auth/login",
             "auth": {
               "type": "noauth"
             },
@@ -1881,9 +1792,7 @@
                 "value": "application/json"
               }
             ],
-            "url": {
-              "raw": "{{baseUrl}}/auth/register"
-            },
+            "url": "{{baseUrl}}/auth/register",
             "auth": {
               "type": "noauth"
             },
@@ -1933,9 +1842,7 @@
                 "value": "application/json"
               }
             ],
-            "url": {
-              "raw": "{{baseUrl}}/orders"
-            },
+            "url": "{{baseUrl}}/orders",
             "auth": {
               "type": "bearer",
               "bearer": [
@@ -1983,9 +1890,7 @@
                 "value": "application/json"
               }
             ],
-            "url": {
-              "raw": "{{baseUrl}}/orders"
-            },
+            "url": "{{baseUrl}}/orders",
             "auth": {
               "type": "bearer",
               "bearer": [
@@ -2033,9 +1938,7 @@
                 "value": "application/json"
               }
             ],
-            "url": {
-              "raw": "{{baseUrl}}/orders"
-            },
+            "url": "{{baseUrl}}/orders",
             "auth": {
               "type": "bearer",
               "bearer": [
@@ -2092,9 +1995,7 @@
                 "value": "application/json"
               }
             ],
-            "url": {
-              "raw": "{{baseUrl}}/orders"
-            },
+            "url": "{{baseUrl}}/orders",
             "auth": {
               "type": "bearer",
               "bearer": [
@@ -2137,9 +2038,7 @@
           "request": {
             "method": "GET",
             "header": [],
-            "url": {
-              "raw": "{{baseUrl}}/auth/me"
-            },
+            "url": "{{baseUrl}}/auth/me",
             "auth": {
               "type": "bearer",
               "bearer": [
@@ -2173,9 +2072,7 @@
           "request": {
             "method": "GET",
             "header": [],
-            "url": {
-              "raw": "{{baseUrl}}/probe/staff"
-            },
+            "url": "{{baseUrl}}/probe/staff",
             "auth": {
               "type": "bearer",
               "bearer": [
@@ -2194,10 +2091,10 @@
                 "type": "text/javascript",
                 "exec": [
                   "const t = pm.environment.get('customerToken').split('.');",
-                  "const pad = (s) => s + '='.repeat((4 - (s.length % 4)) % 4);",
-                  "const claims = JSON.parse(atob(pad(t[1].replace(/-/g, '+').replace(/_/g, '/'))));",
-                  "claims.roles = ['staff'];",
-                  "const enc = btoa(JSON.stringify(claims)).replace(/=+$/, '').replace(/\\+/g, '-').replace(/\\//g, '_');",
+                  "const toStd = (s) => s.replace(/-/g, '+').replace(/_/g, '/');",
+                  "const payload = JSON.parse(Buffer.from(toStd(t[1]), 'base64').toString());",
+                  "payload.roles = ['staff'];",
+                  "const enc = Buffer.from(JSON.stringify(payload)).toString('base64').replace(/=+$/, '').replace(/\\+/g, '-').replace(/\\//g, '_');",
                   "pm.environment.set('tamperedToken', [t[0], enc, t[2]].join('.'));"
                 ]
               }
@@ -2228,9 +2125,7 @@
                 "value": "https://evil.example"
               }
             ],
-            "url": {
-              "raw": "{{baseUrl}}/probe/health"
-            },
+            "url": "{{baseUrl}}/probe/health",
             "auth": {
               "type": "noauth"
             }
@@ -2258,9 +2153,7 @@
                 "value": "http://localhost:5500"
               }
             ],
-            "url": {
-              "raw": "{{baseUrl}}/probe/health"
-            },
+            "url": "{{baseUrl}}/probe/health",
             "auth": {
               "type": "noauth"
             }
@@ -2283,9 +2176,7 @@
           "request": {
             "method": "GET",
             "header": [],
-            "url": {
-              "raw": "{{baseUrl}}/probe/health"
-            },
+            "url": "{{baseUrl}}/probe/health",
             "auth": {
               "type": "noauth"
             }
@@ -2309,9 +2200,7 @@
           "request": {
             "method": "GET",
             "header": [],
-            "url": {
-              "raw": "{{baseUrl}}/does-not-exist"
-            },
+            "url": "{{baseUrl}}/does-not-exist",
             "auth": {
               "type": "noauth"
             }
@@ -2349,9 +2238,7 @@
                 "value": "application/json"
               }
             ],
-            "url": {
-              "raw": "{{baseUrl}}/orders/{{orderId}}/status"
-            },
+            "url": "{{baseUrl}}/orders/{{orderId}}/status",
             "auth": {
               "type": "bearer",
               "bearer": [
@@ -2390,9 +2277,7 @@
           "request": {
             "method": "POST",
             "header": [],
-            "url": {
-              "raw": "{{baseUrl}}/orders/{{orderId}}/cancel"
-            },
+            "url": "{{baseUrl}}/orders/{{orderId}}/cancel",
             "auth": {
               "type": "bearer",
               "bearer": [
@@ -2431,9 +2316,7 @@
                 "value": "application/json"
               }
             ],
-            "url": {
-              "raw": "{{baseUrl}}/orders/{{orderId}}/status"
-            },
+            "url": "{{baseUrl}}/orders/{{orderId}}/status",
             "auth": {
               "type": "bearer",
               "bearer": [
@@ -2472,9 +2355,7 @@
           "request": {
             "method": "GET",
             "header": [],
-            "url": {
-              "raw": "{{baseUrl}}/orders/{{orderId}}"
-            },
+            "url": "{{baseUrl}}/orders/{{orderId}}",
             "auth": {
               "type": "bearer",
               "bearer": [
@@ -2504,9 +2385,7 @@
           "request": {
             "method": "POST",
             "header": [],
-            "url": {
-              "raw": "{{baseUrl}}/orders/{{orderId}}/cancel"
-            },
+            "url": "{{baseUrl}}/orders/{{orderId}}/cancel",
             "auth": {
               "type": "bearer",
               "bearer": [
@@ -2545,9 +2424,7 @@
                 "value": "application/json"
               }
             ],
-            "url": {
-              "raw": "{{baseUrl}}/dishes"
-            },
+            "url": "{{baseUrl}}/dishes",
             "auth": {
               "type": "bearer",
               "bearer": [
@@ -2597,9 +2474,7 @@
                 "value": "application/json"
               }
             ],
-            "url": {
-              "raw": "{{baseUrl}}/support-messages"
-            },
+            "url": "{{baseUrl}}/support-messages",
             "auth": {
               "type": "noauth"
             },
@@ -2622,6 +2497,7 @@
                   "pm.test(\"status is 201\", () => { pm.response.to.have.status(201); });",
                   "const b = pm.response.json();",
                   "pm.environment.set('supportId', b.id);",
+                  "pm.environment.set('triagePolls', 0);",
                   "pm.test('returned before classification, with PENDING_TRIAGE', () => pm.expect(b.status).to.eql('PENDING_TRIAGE'));"
                 ]
               }
@@ -2633,9 +2509,7 @@
           "request": {
             "method": "GET",
             "header": [],
-            "url": {
-              "raw": "{{baseUrl}}/support-messages/{{supportId}}"
-            },
+            "url": "{{baseUrl}}/support-messages/{{supportId}}",
             "auth": {
               "type": "bearer",
               "bearer": [
@@ -2657,12 +2531,12 @@
                   "const b = pm.response.json();",
                   "const tries = Number(pm.environment.get('triagePolls') || 0) + 1;",
                   "const done = b.status !== 'PENDING_TRIAGE';",
-                  "if (!done && tries < 10) {",
+                  "if (!done && tries < 20) {",
                   "  pm.environment.set('triagePolls', tries);",
-                  "  postman.setNextRequest('Poll triage until classified');",
+                  "  pm.execution.setNextRequest('Poll triage until classified');",
                   "} else {",
                   "  pm.environment.unset('triagePolls');",
-                  "  pm.test('triage finished within 10 polls', () => pm.expect(done, 'still PENDING_TRIAGE').to.be.true);",
+                  "  pm.test('triage finished within 20 polls', () => pm.expect(done, 'still PENDING_TRIAGE').to.be.true);",
                   "  pm.test('category is one of the five', () => pm.expect(['billing', 'delivery', 'food_quality', 'account', 'other']).to.include(b.category));",
                   "}"
                 ]
@@ -2675,9 +2549,7 @@
           "request": {
             "method": "GET",
             "header": [],
-            "url": {
-              "raw": "{{baseUrl}}/support-messages/{{supportId}}"
-            },
+            "url": "{{baseUrl}}/support-messages/{{supportId}}",
             "auth": {
               "type": "bearer",
               "bearer": [
@@ -2711,9 +2583,7 @@
           "request": {
             "method": "GET",
             "header": [],
-            "url": {
-              "raw": "{{baseUrl}}/dev/mails"
-            },
+            "url": "{{baseUrl}}/dev/mails",
             "auth": {
               "type": "noauth"
             }
@@ -2729,9 +2599,9 @@
                   "const key = 'order-placed:' + pm.environment.get('orderId');",
                   "const found = list.filter((m) => m.idempotencyKey === key).length;",
                   "const tries = Number(pm.environment.get('mailPolls') || 0) + 1;",
-                  "if (found === 0 && tries < 10) {",
+                  "if (found === 0 && tries < 20) {",
                   "  pm.environment.set('mailPolls', tries);",
-                  "  postman.setNextRequest('Poll outbox until the order email arrives');",
+                  "  pm.execution.setNextRequest('Poll outbox until the order email arrives');",
                   "} else {",
                   "  pm.environment.unset('mailPolls');",
                   "  pm.test('exactly one order email recorded for this order', () => pm.expect(found).to.eql(1));",

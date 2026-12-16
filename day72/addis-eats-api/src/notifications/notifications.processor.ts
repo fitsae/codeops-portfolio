@@ -32,6 +32,7 @@ export class NotificationsProcessor extends WorkerHost {
   }
 
   async process(job: Job<OrderPlacedPayload>): Promise<void> {
+    this.logger.log(`order-placed job started order=${job.data.orderId}`);
     const key = `order-placed:${job.data.orderId}`;
 
     // The mark is written by the worker before sending. A duplicate job finds it and sends nothing.

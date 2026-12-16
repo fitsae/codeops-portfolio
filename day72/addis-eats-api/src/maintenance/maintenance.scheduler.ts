@@ -17,7 +17,7 @@ export class MaintenanceScheduler {
     const day = new Intl.DateTimeFormat('en-CA', {
       timeZone: 'Africa/Addis_Ababa',
     }).format(new Date());
-    const jobId = `sweep-orphans:${day}`;
+    const jobId = `sweep-orphans-${day}`;
     await this.queue.add(JOB_SWEEP, { olderThanMs: 5 * 60 * 1000 }, { jobId });
     this.logger.log(`enqueued ${JOB_SWEEP} jobId=${jobId}`);
   }

@@ -47,7 +47,7 @@ export class SupportService {
       .add(
         JOB_CLASSIFY,
         { id: message.id, message: message.message },
-        { jobId: `triage:${message.id}` },
+        { jobId: `triage-${message.id}` },
       )
       .catch((err) =>
         this.logger.error(
@@ -86,7 +86,7 @@ export class SupportService {
         await this.queue.add(
           JOB_CLASSIFY,
           { id: m.id, message: m.message },
-          { jobId: `triage:${m.id}` },
+          { jobId: `triage-${m.id}` },
         );
         requeued++;
       }

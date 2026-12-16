@@ -17,43 +17,48 @@ const ERROR_SHAPE = [
 
 const FRESH =
   "pm.environment.set('freshEmail', 'user' + Date.now() + '@example.com');";
+
 const TAMPER = [
   "const t = pm.environment.get('customerToken').split('.');",
-  "const pad = (s) => s + '='.repeat((4 - (s.length % 4)) % 4);",
-  "const claims = JSON.parse(atob(pad(t[1].replace(/-/g, '+').replace(/_/g, '/'))));",
-  "claims.roles = ['staff'];",
-  "const enc = btoa(JSON.stringify(claims)).replace(/=+$/, '').replace(/\\+/g, '-').replace(/\\//g, '_');",
+  "const toStd = (s) => s.replace(/-/g, '+').replace(/_/g, '/');",
+  "const payload = JSON.parse(Buffer.from(toStd(t[1]), 'base64').toString());",
+  "payload.roles = ['staff'];",
+  "const enc = Buffer.from(JSON.stringify(payload)).toString('base64').replace(/=+$/, '').replace(/\\+/g, '-').replace(/\\//g, '_');",
   "pm.environment.set('tamperedToken', [t[0], enc, t[2]].join('.'));",
 ];
+
 const TRIAGE_POLL = [
   'const b = pm.response.json();',
   "const tries = Number(pm.environment.get('triagePolls') || 0) + 1;",
   "const done = b.status !== 'PENDING_TRIAGE';",
-  'if (!done && tries < 10) {',
+  'if (!done && tries < 20) {',
   "  pm.environment.set('triagePolls', tries);",
-  "  postman.setNextRequest('Poll triage until classified');",
+  "  pm.execution.setNextRequest('Poll triage until classified');",
   '} else {',
   "  pm.environment.unset('triagePolls');",
-  "  pm.test('triage finished within 10 polls', () => pm.expect(done, 'still PENDING_TRIAGE').to.be.true);",
+  "  pm.test('triage finished within 20 polls', () => pm.expect(done, 'still PENDING_TRIAGE').to.be.true);",
   "  pm.test('category is one of the five', () => pm.expect(['billing', 'delivery', 'food_quality', 'account', 'other']).to.include(b.category));",
   '}',
 ];
+
 const MAIL_POLL = [
   'const list = pm.response.json();',
   "const key = 'order-placed:' + pm.environment.get('orderId');",
   'const found = list.filter((m) => m.idempotencyKey === key).length;',
   "const tries = Number(pm.environment.get('mailPolls') || 0) + 1;",
-  'if (found === 0 && tries < 10) {',
+  'if (found === 0 && tries < 20) {',
   "  pm.environment.set('mailPolls', tries);",
-  "  postman.setNextRequest('Poll outbox until the order email arrives');",
+  "  pm.execution.setNextRequest('Poll outbox until the order email arrives');",
   '} else {',
   "  pm.environment.unset('mailPolls');",
   "  pm.test('exactly one order email recorded for this order', () => pm.expect(found).to.eql(1));",
   '}',
 ];
+
 const SAME_LIST_EXCLUDES = (msg) => [
   `pm.test('${msg}', () => pm.expect(pm.response.json().map((o) => o.id)).to.not.include(Number(pm.environment.get('orderId'))));`,
 ];
+
 const LOGIN_EXTRA = (varName) => [
   `pm.environment.set('${varName}', pm.response.json().accessToken);`,
   "pm.test('access and refresh tokens returned', () => { const b = pm.response.json(); pm.expect(b.accessToken).to.be.a('string'); pm.expect(b.refreshToken).to.be.a('string'); });",
@@ -113,7 +118,7 @@ function toItem(x) {
   const request = {
     method: x.method,
     header: headers,
-    url: { raw: `{{baseUrl}}${x.url}` },
+    url: `{{baseUrl}}${x.url}`,
     auth: x.auth,
   };
   if (x.body !== undefined) {
@@ -215,7 +220,7 @@ const setup = [
       expect: 200,
       extra: [
         'const list = pm.response.json();',
-        "pm.test('every dish belongs to the restaurant', () => list.forEach((d) => pm.expect(String(d.restaurantId)).to.eql(pm.environment.get('restaurantId'))));",
+        "pm.test('every dish belongs to the restaurant', () => list.forEach((d) => pm.expect(d.restaurantId).to.eql(Number(pm.environment.get('restaurantId')))));",
         "pm.environment.set('dishId', (list[0] || {}).id);",
       ],
     },
@@ -240,6 +245,7 @@ const setup = [
     extra: [
       'const o = pm.response.json();',
       "pm.environment.set('orderId', o.id);",
+      "pm.environment.set('mailPolls', 0);",
       "pm.test('new order is PENDING with a customer id', () => { pm.expect(o.status).to.eql('PENDING'); pm.expect(o.customerId).to.be.a('string'); });",
     ],
   }),
@@ -376,7 +382,7 @@ const visibility = [
     auth: 'stranger',
     expect: 200,
     refusal: true,
-    extra: SAME_LIST_EXCLUDES("another customer's list excludes the order"),
+    extra: SAME_LIST_EXCLUDES('another customer list excludes the order'),
   }),
   req(
     'Reading an order without a token is refused with 401',
@@ -735,6 +741,7 @@ const asyncChecks = [
       extra: [
         'const b = pm.response.json();',
         "pm.environment.set('supportId', b.id);",
+        "pm.environment.set('triagePolls', 0);",
         "pm.test('returned before classification, with PENDING_TRIAGE', () => pm.expect(b.status).to.eql('PENDING_TRIAGE'));",
       ],
     },

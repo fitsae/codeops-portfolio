@@ -14,6 +14,7 @@ export class TriageProcessor extends WorkerHost {
   }
 
   async process(job: Job<{ id: number; message: string }>): Promise<void> {
+    this.logger.log(`triage job started id=${job.data.id}`);
     await this.support.classifyNow(job.data.id, job.data.message);
   }
 

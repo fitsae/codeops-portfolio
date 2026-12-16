@@ -36,7 +36,7 @@ export class NotificationsService {
       lines,
     };
     this.queue
-      .add(JOB_ORDER_PLACED, payload, { jobId: `order-placed:${order.id}` })
+      .add(JOB_ORDER_PLACED, payload, { jobId: `order-placed-${order.id}` })
       .catch((err) =>
         this.logger.error(
           `could not enqueue order-placed order=${order.id}: ${String(err)}`,
