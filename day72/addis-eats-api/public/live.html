@@ -1,0 +1,95 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <title>Live orders</title>
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        padding: 16px;
+      }
+      input {
+        margin: 4px 0;
+      }
+      pre {
+        background: #f4f4f4;
+        padding: 10px;
+        height: 300px;
+        overflow: auto;
+      }
+    </style>
+  </head>
+  <body>
+    <h3>Live orders</h3>
+    <div>Access token: <input id="token" size="90" /></div>
+    <div>
+      Order id: <input id="orderId" size="6" />
+      <button id="connect">Connect</button>
+      <button id="watch">Watch order</button>
+    </div>
+    <p>State: <b id="state">disconnected</b></p>
+    <pre id="log"></pre>
+
+    <script src="https://cdn.socket.io/4.7.5/socket.io.min.js"></script>
+    <script>
+      const API = 'http://localhost:3000/api';
+      const logEl = document.getElementById('log');
+      const stateEl = document.getElementById('state');
+      const log = (msg) =>
+        (logEl.textContent +=
+          new Date().toLocaleTimeString() + '  ' + msg + '\n');
+      const token = () => document.getElementById('token').value.trim();
+      let socket = null;
+      let watching = null;
+
+      function watch() {
+        const id = Number(document.getElementById('orderId').value);
+        if (!Number.isInteger(id)) return log('enter a numeric order id');
+        watching = id;
+        socket.emit('watchOrder', { orderId: id }, (ack) =>
+          log('watch ack: ' + JSON.stringify(ack)),
+        );
+      }
+
+      async function refetch() {
+        if (!watching) return;
+        const res = await fetch(`${API}/orders/${watching}`, {
+          headers: { Authorization: 'Bearer ' + token() },
+        });
+        const body = res.ok ? await res.json() : null;
+        log(
+          `REST refetch order ${watching}: ${res.status} ${body ? body.status : ''}`,
+        );
+      }
+
+      document.getElementById('connect').onclick = () => {
+        if (socket) socket.disconnect();
+        socket = io('http://localhost:3000/orders', {
+          auth: { token: token() },
+        });
+        socket.on('connect', () => {
+          stateEl.textContent = 'connected';
+          log('connected ' + socket.id);
+          if (watching) {
+            watch();
+            refetch();
+          } // a reconnect re-joins and re-fetches
+        });
+        socket.on('auth_error', (e) => log('auth_error: ' + e.message));
+        socket.on('connect_error', (e) => log('connect_error: ' + e.message));
+        socket.on('disconnect', (reason) => {
+          stateEl.textContent = 'disconnected';
+          log('disconnected: ' + reason);
+        });
+        socket.on('exception', (e) => log('server refused: ' + e.message));
+        socket.on('order.status_changed', (e) =>
+          log(
+            'LIVE ' + e.orderId + ': ' + e.previousStatus + ' -> ' + e.status,
+          ),
+        );
+      };
+
+      document.getElementById('watch').onclick = watch;
+    </script>
+  </body>
+</html>
