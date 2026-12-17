@@ -1,0 +1,23 @@
+HTTP/1.1 429 Too Many Requests
+Cross-Origin-Opener-Policy: same-origin
+Cross-Origin-Resource-Policy: same-origin
+Origin-Agent-Cluster: ?1
+Referrer-Policy: no-referrer
+Strict-Transport-Security: max-age=31536000; includeSubDomains
+X-Content-Type-Options: nosniff
+X-DNS-Prefetch-Control: off
+X-Download-Options: noopen
+X-Frame-Options: SAMEORIGIN
+X-Permitted-Cross-Domain-Policies: none
+X-XSS-Protection: 0
+Vary: Origin
+Access-Control-Allow-Credentials: true
+x-request-id: 3e2b479c-c999-409a-888b-f054b8a38595
+Retry-After: 1
+Content-Type: application/json; charset=utf-8
+Content-Length: 218
+ETag: W/"da-P1Vv/LuAfgXafTJCy9Ldya0w80k"
+Date: Wed, 16 Dec 2026 16:09:54 GMT
+Connection: keep-alive
+Keep-Alive: timeout=5
+

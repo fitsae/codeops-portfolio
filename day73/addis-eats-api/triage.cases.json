@@ -1,0 +1,54 @@
+[
+  {
+    "id": 1,
+    "text": "I was charged twice for my order",
+    "expected": "billing"
+  },
+  {
+    "id": 2,
+    "text": "The rider has not arrived after one hour",
+    "expected": "delivery"
+  },
+  {
+    "id": 3,
+    "text": "My food was cold when it came",
+    "expected": "food_quality"
+  },
+  { "id": 4, "text": "I cannot log in to my account", "expected": "account" },
+  {
+    "id": 5,
+    "text": "Please refund 450 ETB, the restaurant cancelled",
+    "expected": "billing"
+  },
+  { "id": 6, "text": "Delivery is very late tonight", "expected": "delivery" },
+  { "id": 7, "text": "The injera tasted stale", "expected": "food_quality" },
+  {
+    "id": 8,
+    "text": "I forgot my password and the email link does not work",
+    "expected": "account"
+  },
+  { "id": 9, "text": "Do you have vegetarian options?", "expected": "other" },
+  {
+    "id": 10,
+    "text": "I want to become a partner restaurant",
+    "expected": "other"
+  },
+  {
+    "id": 11,
+    "text": "Money was deducted but no order was created",
+    "expected": "billing"
+  },
+  {
+    "id": 12,
+    "text": "The courier took my order to the wrong house",
+    "expected": "delivery"
+  },
+  { "id": 13, "text": "Sambusa was raw inside", "expected": "food_quality" },
+  { "id": 14, "text": "Can I change my email address?", "expected": "account" },
+  { "id": 15, "text": "Thank you, the food was great", "expected": "other" },
+  { "id": 16, "text": "ክፍያ ሁለት ጊዜ ተቀንሷል", "expected": "billing" },
+  { "id": 17, "text": "ምግቡ አልደረሰም", "expected": "delivery" },
+  { "id": 18, "text": "ምግቡ ቀዝቃዛ ነበር", "expected": "food_quality" },
+  { "id": 19, "text": "የይለፍ ቃሌን ረስቼዋለሁ", "expected": "account" },
+  { "id": 20, "text": "ገንዘቡ ተመላሽ አልሆነም", "expected": "billing" }
+]
