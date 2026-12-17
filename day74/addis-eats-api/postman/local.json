@@ -1,0 +1,10 @@
+{
+  "id": "addis-local",
+  "name": "Addis Eats (local)",
+  "values": [
+    { "key": "baseUrl", "value": "http://localhost:3000/api", "enabled": true },
+    { "key": "password", "value": "123", "enabled": true },
+    { "key": "testPassword", "value": "12345678", "enabled": true }
+  ],
+  "_postman_variable_scope": "environment"
+}

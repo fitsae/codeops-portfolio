@@ -1,0 +1,10 @@
+{
+  "id": "addis-staging-example",
+  "name": "Addis Eats (staging)",
+  "values": [
+    { "key": "baseUrl", "value": "", "enabled": true },
+    { "key": "password", "value": "", "enabled": true },
+    { "key": "testPassword", "value": "", "enabled": true }
+  ],
+  "_postman_variable_scope": "environment"
+}

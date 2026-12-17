@@ -1,0 +1,110 @@
+
+---
+
+## `requests-d59.http`
+
+```http
+@base = http://localhost:3000/api/v1
+@key  = secret-api-key
+
+### 1 · request-id echoed when supplied
+GET {{base}}/restaurants
+x-api-key: {{key}}
+x-request-id: demo-id-123
+
+### 2 · request-id generated when omitted
+GET {{base}}/restaurants
+x-api-key: {{key}}
+
+### 3 · missing key → 401
+GET {{base}}/restaurants
+
+### 4 · wrong key → 403
+GET {{base}}/restaurants
+x-api-key: wrong-key
+
+### 5 · unversioned path → 404
+GET http://localhost:3000/api/restaurants
+x-api-key: {{key}}
+
+### 6 · orders pending
+GET {{base}}/orders/pending
+x-api-key: {{key}}
+
+### 7 · orders page 1
+GET {{base}}/orders?limit=5
+x-api-key: {{key}}
+
+### 8 · limit=999 → 400
+GET {{base}}/orders?limit=999
+x-api-key: {{key}}
+
+### 9 · missing restaurant 99 → 404
+GET {{base}}/restaurants/99/orders
+x-api-key: {{key}}
+
+### 10 · area adama → 400
+GET {{base}}/restaurants/1/orders?area=adama
+x-api-key: {{key}}
+
+### 11 · DELETE without staff → 403
+DELETE {{base}}/orders/1
+x-api-key: {{key}}
+
+### 12 · DELETE twice as staff → 204 twice
+DELETE {{base}}/orders/14
+x-api-key: {{key}}
+x-role: staff
+
+### 13 · DELETE again → 404
+DELETE {{base}}/orders/14
+x-api-key: {{key}}
+x-role: staff
+
+### 14 · 6s handler → 408
+GET {{base}}/slow?ms=6000
+x-api-key: {{key}}
+
+### 15 · fields shrinks collection
+GET {{base}}/dishes?fields=id,name
+x-api-key: {{key}}
+
+### 16 · POST dish, missing restaurant → 400
+POST {{base}}/dishes
+x-api-key: {{key}}
+Content-Type: application/json
+
+{ "name": "Ghost Stew", "priceSantim": 12000, "restaurantId": 99 }
+
+### 17 · POST order, valid → 201 + Location
+POST {{base}}/orders
+x-api-key: {{key}}
+Content-Type: application/json
+
+{
+  "restaurantId": 1,
+  "customerName": "Test User",
+  "teleBirrNumber": "+251911234567",
+  "area": "bole",
+  "lines": [{ "dishId": 1, "quantity": 2 }]
+}
+
+### 18 · bad TeleBirr → 400
+POST {{base}}/orders
+x-api-key: {{key}}
+Content-Type: application/json
+
+{
+  "restaurantId": 1,
+  "customerName": "Bad Phone",
+  "teleBirrNumber": "12345",
+  "area": "bole",
+  "lines": [{ "dishId": 1, "quantity": 1 }]
+}
+
+### 19 · illegal transition → 409
+PATCH {{base}}/orders/5/status
+x-api-key: {{key}}
+Content-Type: application/json
+
+{ "status": "PENDING" }

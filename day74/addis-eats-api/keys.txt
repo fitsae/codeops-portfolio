@@ -1,0 +1,6 @@
+bull:maintenance:stalled-check
+bull:triage:stalled-check
+bull:maintenance:meta
+bull:notifications:stalled-check
+bull:triage:meta
+bull:notifications:meta
