@@ -1,22 +1,29 @@
 import { Body, Controller, Get, HttpCode, Post, Req } from '@nestjs/common';
-import {
-  ApiBearerAuth,
-  ApiOperation,
-  ApiResponse,
-  ApiTags,
-} from '@nestjs/swagger';
 import type { Request } from 'express';
 import { AuthService, type PublicUser, type TokenPair } from './auth.service';
 import { LoginDto, RefreshDto, RegisterDto } from './dto/auth.dto';
 import { Public } from './public.decorator';
 import type { AuthUser } from './jwt.strategy';
 import { Throttle } from '@nestjs/throttler';
-
+import {
+  ApiBearerAuth,
+  ApiOperation,
+  ApiResponse,
+  ApiTags,
+} from '@nestjs/swagger';
 @ApiTags('auth')
 @Controller('auth')
 export class AuthController {
   constructor(private readonly auth: AuthService) {}
-
+  @ApiBearerAuth('bearer')
+  @ApiOperation({ summary: 'Log out: the refresh token stops working' })
+  @ApiResponse({ status: 204, description: 'Logged out' })
+  @ApiResponse({ status: 401, description: 'Missing or invalid access token' })
+  @HttpCode(204)
+  @Post('logout')
+  async logout(@Req() req: Request & { user: AuthUser }): Promise<void> {
+    await this.auth.logout(req.user.id);
+  }
   @Public()
   @ApiOperation({ summary: 'Register a new customer account' })
   @ApiResponse({

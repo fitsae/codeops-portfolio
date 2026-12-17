@@ -1,18 +1,9 @@
-import {
-  BadRequestException,
-  ForbiddenException,
-  Inject,
-  Injectable,
-  NotFoundException,
-} from '@nestjs/common';
+import { BadRequestException, ForbiddenException, Inject, Injectable, NotFoundException } from '@nestjs/common';
 import type { AuthUser } from '../auth/jwt.strategy';
 import { CatalogRepository } from '../catalog/catalog.repository';
 import { CreateDishDto } from './dto/create-dish.dto';
-import {
-  DISH_REPOSITORY,
-  type Dish,
-  type DishRepository,
-} from './dishes.repository';
+import { UpdateDishDto } from './dto/update-dish.dto';
+import { DISH_REPOSITORY, type Dish, type DishRepository } from './dishes.repository';
 
 @Injectable()
 export class DishesService {
@@ -23,9 +14,11 @@ export class DishesService {
 
   async findAll(restaurantId?: number): Promise<Dish[]> {
     const all = await this.repo.findAll();
-    return restaurantId === undefined
-      ? all
-      : all.filter((d) => d.restaurantId === restaurantId);
+    return restaurantId === undefined ? all : all.filter((d) => d.restaurantId === restaurantId);
+  }
+
+  async findByRestaurant(restaurantId: number): Promise<Dish[]> {
+    return this.findAll(restaurantId);
   }
 
   async findOne(id: number): Promise<Dish> {
@@ -37,25 +30,23 @@ export class DishesService {
   }
 
   async create(user: AuthUser, dto: CreateDishDto): Promise<Dish> {
-    // A missing restaurant is a bad request: the body refers to something that does not exist.
     if (!this.catalog.restaurant(dto.restaurantId)) {
-      throw new BadRequestException(
-        `restaurant ${dto.restaurantId} does not exist`,
-      );
+      throw new BadRequestException(`restaurant ${dto.restaurantId} does not exist`);
     }
-
-    // Restaurant owners can add dishes only to their own restaurant. Staff can add to any.
     const isStaff = user.roles.includes('staff');
     if (!isStaff && user.restaurantId !== dto.restaurantId) {
-      throw new ForbiddenException(
-        'You can only add dishes to your own restaurant',
-      );
+      throw new ForbiddenException('You can only add dishes to your own restaurant');
     }
-
     return this.repo.create({
       restaurantId: dto.restaurantId,
       name: dto.name,
       priceSantim: dto.priceSantim,
+      available: true,
     });
+  }
+
+  async update(id: number, dto: UpdateDishDto): Promise<Dish> {
+    const dish = await this.findOne(id);
+    return this.repo.save({ ...dish, ...dto });
   }
 }

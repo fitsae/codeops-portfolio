@@ -41,6 +41,9 @@ export class AuthService {
     private readonly jwt: JwtService,
     private readonly config: ConfigService,
   ) {}
+  async logout(userId: string): Promise<void> {
+    await this.users.setRefreshHash(userId, null);
+  }
 
   async register(dto: RegisterDto): Promise<PublicUser> {
     const email = dto.email.toLowerCase();

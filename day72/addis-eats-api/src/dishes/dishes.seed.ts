@@ -1,7 +1,9 @@
 import type { Dish } from './dishes.repository';
 
 // Eight dishes across the four restaurants in CatalogRepository.
-export const DISH_SEED: Dish[] = [
+export const DISH_SEED: Array<
+  Omit<Dish, 'available'> & { available?: boolean }
+> = [
   { id: 1, restaurantId: 1, name: 'Doro Wat', priceSantim: 45000 },
   { id: 2, restaurantId: 1, name: 'Injera Platter', priceSantim: 38000 },
   { id: 3, restaurantId: 2, name: 'Tibs', priceSantim: 42000 },
