@@ -1,0 +1,75 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model Restaurant {
+  id        Int      @id @default(autoincrement())
+  name      String
+  createdAt DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
+  dishes    Dish[]
+  orders    Order[]
+  users     User[]
+
+  @@map("restaurants")
+}
+
+model User {
+  id            String      @id
+  name          String?
+  email         String      @unique
+  passwordHash  String      @map("password_hash")
+  refreshHash   String?     @map("refresh_hash")
+  roles         String[]    @default(["customer"])
+  restaurantId  Int?        @map("restaurant_id")
+  restaurant    Restaurant? @relation(fields: [restaurantId], references: [id])
+  createdAt     DateTime    @default(now()) @map("created_at") @db.Timestamptz(6)
+  ordersPlaced  Order[]     @relation("CustomerOrders")
+  ordersCarried Order[]     @relation("CourierOrders")
+
+  @@map("users")
+}
+
+model Dish {
+  id           Int         @id @default(autoincrement())
+  restaurantId Int         @map("restaurant_id")
+  name         String
+  priceSantim  Int         @map("price_santim")
+  available    Boolean     @default(true)
+  restaurant   Restaurant  @relation(fields: [restaurantId], references: [id])
+  orderItems   OrderItem[]
+
+  @@map("dishes")
+}
+
+model Order {
+  id           Int         @id @default(autoincrement())
+  customerId   String      @map("customer_id")
+  courierId    String?     @map("courier_id")
+  restaurantId Int         @map("restaurant_id")
+  status       String      @default("PENDING")
+  totalSantim  Int         @map("total_santim")
+  createdAt    DateTime    @default(now()) @map("created_at") @db.Timestamptz(6)
+  customer     User        @relation("CustomerOrders", fields: [customerId], references: [id])
+  courier      User?       @relation("CourierOrders", fields: [courierId], references: [id])
+  restaurant   Restaurant  @relation(fields: [restaurantId], references: [id])
+  items        OrderItem[]
+
+  @@map("orders")
+}
+
+model OrderItem {
+  id              Int   @id @default(autoincrement())
+  orderId         Int   @map("order_id")
+  dishId          Int   @map("dish_id")
+  quantity        Int
+  unitPriceSantim Int   @map("unit_price_santim")
+  order           Order @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  dish            Dish  @relation(fields: [dishId], references: [id])
+
+  @@map("order_items")
+}
